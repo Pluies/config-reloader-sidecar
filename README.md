@@ -63,7 +63,7 @@ spec:
     - mountPath: /etc/pgbouncer/
       name: secret-volume
   - name: config-reloader-sidecar
-    image: some-private-repo.example.com/config-reloader-sidecar # Note: this isn't yet available on the Docker hub!
+    image: ghcr.io/pluies/config-reloader-sidecar:v1.0.0
     env:
     - name: CONFIG_DIR
       value: /etc/pgbouncer/
