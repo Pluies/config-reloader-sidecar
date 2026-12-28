@@ -86,12 +86,12 @@ In order for the sidecar to find which process to send the signal to, the Pod ne
 
 ### Update speed
 
-You might noticed when editing a Secret or ConfigMap that your process isn't being reloaded immediately.
+You might notice that your process isn't being reloaded immediately after a Secret or ConfigMap changes.
 
-This is because the projected values of ConfigMaps and Secrets are not updated exactly when the underlying object changes, but instead they're [updated periodically](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#mounted-configmaps-are-updated-automatically) according to the `syncFrequency` argument to the [kubelet config](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/). This defaults to 1 minute.
+This is because the projected values of ConfigMaps and Secrets are not updated immediately after the underlying object changes, but instead they're [updated periodically](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#mounted-configmaps-are-updated-automatically) according to the `syncFrequency` argument to the [kubelet config](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/). This defaults to 1 minute.
 
 ### Config files mounted via `subPath` are never updated
 
 This is a long-standing Kubernetes issue: ConfigMap and Secrets mounted as files with a `subPath` key do not get updated by the kubelet. See [issue #50345](https://github.com/kubernetes/kubernetes/issues/50345) on Github.
 
-The (pretty ugly) workaround involves [mounting the secret/configmap without subPath in a different folder and manually creating a symlink from an initContainer ahead of time to that folder](https://github.com/kubernetes/kubernetes/issues/50345#issuecomment-400647420), or if possible at all switching to not using `subPath`.
+The (pretty ugly) workaround involves [mounting the secret/configmap without subPath in a different folder and manually creating a symlink from an initContainer ahead of time to that folder](https://github.com/kubernetes/kubernetes/issues/50345#issuecomment-400647420), or, if possible at all, don't use `subPath`.
