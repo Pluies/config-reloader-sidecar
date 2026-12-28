@@ -13,7 +13,7 @@ RUN apt update \
  && apt install upx \
  && upx --best --lzma config-reloader-sidecar
 
-FROM gcr.io/distroless/static-debian13:latest
+FROM scratch
 
 COPY --from=builder /workspace/config-reloader-sidecar .
 

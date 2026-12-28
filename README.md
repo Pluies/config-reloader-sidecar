@@ -84,6 +84,23 @@ spec:
 
 In order for the sidecar to find which process to send the signal to, the Pod needs to be configured to [Share Process Namespace](https://kubernetes.io/docs/tasks/configure-pod-container/share-process-namespace/) with `shareProcessNamespace: true`.
 
+### Running as non-root
+
+The sidecar can run as non-root, it just has to run as the same user as the process that will receive its signal.
+
+For example:
+```yaml
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 101 # same UID as the process to reload
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+```
+
+No capabilities are needed. If the application process runs as root, then the sidecar has to run as root too.
+
 ### Update speed
 
 You might notice that your process isn't being reloaded immediately after a Secret or ConfigMap changes.
